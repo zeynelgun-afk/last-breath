@@ -193,42 +193,21 @@ guard = smooth_path([(-.083, -.0165), (-.0815, -.04), (-.07, -.0495), (-.034, -.
 sweep(bm, guard, .0058, .0024, .0011)
 fr = to_obj(bm, 'frame')
 
-# ---- çelik parçalar: namlu, tetik, mandallar, dürbün ve köprüsü
+# ---- çelik parçalar: namlu, tetik, mandallar
 bm = bmesh.new()
 cyl(bm, (0, .014, -.1545), 'z', .0074, .008, n=18, bev=.0008)
 sweep(bm, smooth_path([(-.047, -.0165), (-.0455, -.027), (-.041, -.036), (-.0375, -.0415)], 2), .0028, .0022, .0009)
 box(bm, -.0148, -.0126, -.0062, -.0022, -.022, .006, bev=.0006, seg=1)
 box(bm, -.0146, -.0126, -.012, -.008, -.07, -.058, bev=.0006, seg=1)
 cyl(bm, (-.0135, -.0305, -.0065), 'x', .0036, .0035, n=12)
-CY = .0565
-lathe(bm, [(-.137, .0152), (-.137, .0168), (-.106, .0168), (-.103, .0158), (-.09, .0127), (-.012, .0127), (-.004, .0146), (.0, .0158), (.03, .0158), (.033, .0166), (.036, .0166), (.036, .0146)], CY, n=28, cap=False)
-for z in (-.079, -.023):
-    lathe(bm, [(z - .0048, .0127), (z - .0048, .0152), (z + .0048, .0152), (z + .0048, .0127)], CY, n=28, cap=False)
-    box(bm, -.0042, .0042, CY + .0146, CY + .0192, z - .0048, z + .0048, bev=.0007, seg=1)
-    box(bm, -.0052, .0052, .0335, CY - .0118, z - .0048, z + .0048, bev=.0007, seg=1)
-    cyl(bm, (.0, CY + .0172, z), 'x', .0016, .0098, n=8)
-box(bm, -.0082, .0082, CY - .0082, CY + .0082, -.0585, -.0415, bev=.0016, seg=2)
-cyl(bm, (0, CY + .0152, -.05), 'y', .0078, .0125, n=20, bev=.0009)
-cyl(bm, (.0152, CY, -.05), 'x', .0078, .0125, n=20, bev=.0009)
-cyl(bm, (0, CY + .0222, -.05), 'y', .0062, .0018, n=20)
-box(bm, -.0168, .0108, .0278, .0342, -.092, -.01, bev=.001, seg=1)
-box(bm, -.0178, -.0146, -.0148, .0342, -.092, -.01, bev=.001, seg=1)
-for z in (-.078, -.024):
-    cyl(bm, (-.0182, -.0085, z), 'x', .0026, .0016, n=10)
 st = to_obj(bm, 'steel')
 
 bm = bmesh.new()
 cyl(bm, (0, .014, -.1588), 'z', .0047, .0006, n=14)
 cyl(bm, (0, .0048, -.1533), 'z', .0028, .0006, n=10)
-lathe(bm, [(-.136, .0152), (-.1335, .0146)], CY, n=28, cap=False)
 ho = to_obj(bm, 'hole')
 
-bm = bmesh.new()
-cyl(bm, (0, CY, -.1338), 'z', .0148, .0004, n=28)
-cyl(bm, (0, CY, .0352), 'z', .0146, .0004, n=28)
-le = to_obj(bm, 'lens')
-
-out = {'sc': SC, 'slide': pack(sl), 'slide2': pack(sl2), 'frame': pack(fr), 'steel': pack(st), 'hole': pack(ho), 'lens': pack(le)}
+out = {'sc': SC, 'slide': pack(sl), 'slide2': pack(sl2), 'frame': pack(fr), 'steel': pack(st), 'hole': pack(ho)}
 s = json.dumps(out, separators=(',', ':'))
 open('gun.json', 'w').write(s)
 print('GUN_OK', len(s))

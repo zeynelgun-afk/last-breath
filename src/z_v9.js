@@ -71,6 +71,17 @@ function fx(dt){fxUpd(FA,dt);fxUpd(FB,dt);rain(dt);rainSnd();
 
 /* ---------- Üçüncü şahıs: oyuncunun gövdesi ve omuz üstü kamera ---------- */
 const PLR={r:rig(variant({sh:[.15,.2,.17],pa:[.09,.095,.11],sk:[.6,.44,.35],ha:[.07,.05,.035],long:1})),o:{x:0,z:0,a:0,sp:0,ph:0,cr:0,seed:2},hg:{},hm:{},ax:[[0,.1,0],[0,.1,0]]};
+// Oyuncunun saçı: siyah, katman katman, geriye taranmış sivri tutamlar (her tutam yassı, ucu dışa kıvrık bir koni)
+{const hairM=new THREE.MeshStandardMaterial({color:0x030304,roughness:.4,metalness:0,envMap:envM,envMapIntensity:.3,flatShading:true}),L=[],C=new V3(0,.15,-.02),RR=.094;let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,
+    lock=(az,el,sw,len,rad,fl=.16)=>{const n=new V3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),Y=new V3(...sw).addScaledVector(n,sw[3]).normalize(),Z=n.clone().addScaledVector(Y,-n.dot(Y));if(Z.lengthSq()<1e-4)Z.set(0,1,0).addScaledVector(Y,-Y.y);Z.normalize();const X=new V3().crossVectors(Y,Z),
+        g=new THREE.ConeGeometry(rad,len,5,5),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/len+.5;p.setXYZ(i,p.getX(i)*(1+.25*Math.sin(t*3.1)),t*len,p.getZ(i)*.34+fl*len*t*t);}
+      L.push([g,new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(C.x+n.x*RR*.8,C.y+n.y*RR*.8,C.z+n.z*RR*.8)]);};
+  L.push([new THREE.SphereGeometry(.1,14,10),mx(C.x,C.y,C.z,0,0,0,.95,1,1.08)]);
+  for(let k=0;k<2;k++)for(let i=0;i<9;i++){const az=Math.PI+(i-4)*.6+(rn()-.5)*.25+k*.3;lock(az,.75+k*.4+rn()*.2,[Math.sin(az)*.3,.42-k*.1,-1,.22],.17+rn()*.06,.058+rn()*.012);}   // tepe: geriye, hafif yukarı
+  for(let k=0;k<3;k++)for(let i=0;i<10;i++){const az=Math.PI+(i-4.5)*.4+(rn()-.5)*.15;lock(az,.5-k*.3+rn()*.1,[Math.sin(az)*.45,.1-k*.22,-1,.3],.15+rn()*.05,.052+rn()*.01);}        // yanlar ve arka
+  for(let i=0;i<8;i++){const az=Math.PI+(i-3.5)*.3;lock(az,-.35+rn()*.1,[Math.sin(az)*.3,-1,-.45,.25],.11+rn()*.04,.042,.12);}                              // ense: aşağı
+  for(let i=0;i<7;i++){const az=(i-3)*.32+(rn()-.5)*.1;lock(az,.62+rn()*.15,[Math.sin(az)*.6+.25,-.5,.7,.8],i===2?.15:.1+rn()*.03,.046,.22);}                    // perçem: öne ve yana
+  const hm=new THREE.Mesh(mrg(L),hairM);hm.castShadow=true;PLR.r.nk.add(hm);PLR.hair=hm;}
 {const r=PLR.r,pm=new THREE.MeshStandardMaterial({color:0x0a0907,roughness:1}),pk=new THREE.Mesh(mrg([[new THREE.BoxGeometry(.25,.3,.12),mx(0,.35,-.16)],[new THREE.BoxGeometry(.22,.07,.1),mx(0,.52,-.15,.5)],[new THREE.BoxGeometry(.18,.12,.045),mx(0,.27,-.24)],[new THREE.BoxGeometry(.045,.42,.02),mx(-.1,.36,.11,.12)],[new THREE.BoxGeometry(.045,.42,.02),mx(.1,.36,.11,.12)]]),pm);pk.castShadow=true;r.sp.add(pk);
   const hb=PLR.hb=new THREE.Group();hb.matrixAutoUpdate=false;hb.matrix.makeBasis(new V3(-1,0,0),new V3(0,0,1),new V3(0,1,0)).setPosition(0,-.358,.08);r.arm[0].el.add(hb);
   const held=k=>{const o=new THREE.Group();for(const c of GM[k].children)if(c.isMesh)o.add(c.clone());if(GM[k].sl)for(const c of GM[k].sl.children)o.add(c.clone());if(GM[k].pump)o.add(GM[k].pump.children[0].clone());o.traverse(c=>{c.castShadow=true;});o.visible=false;return o;};

@@ -56,8 +56,8 @@ const GD=/*@@GUN@@*/,scopeM=new THREE.MeshStandardMaterial({color:0x1b1c1e,rough
   const tg=(y,z)=>[new THREE.TorusGeometry(.017,.003,6,18),mx(0,y,z,0,1.5708,0,1.25,1,1)];
   // tabanca: polimer gövdeli, sürgülü
   {const g=GM.pist=new THREE.Group(),sl=g.sl=new THREE.Group();g.add(sl);
-    gpart('slide',blackM,sl);gpart('slide2',blackM,sl);gpart('frame',polyM,g);gpart('steel',scopeM,g);gpart('hole',holeM,g);gpart('lens',lensM,g);
-    grab(g,PGR,[0,.955,-.295],[0,0,-1],[0,-.05,.014],[.38,-.66,.65],0,.009);grab(g,PSU,[0,.82,-.57],[0,-.57,-.82],[0,-.06,.012],[.55,-.62,.56],1,.009);g.mz=-.165;g.my=.014;g.pos=[.1,-.126,-.37];g.ry=.13;g.rz=-.05;g.ads=[0,-.0565,-.215];g.zoom=3.4;g.scope=1;}
+    gpart('slide',blackM,sl);gpart('slide2',blackM,sl);gpart('frame',polyM,g);gpart('steel',scopeM,g);gpart('hole',holeM,g);
+    grab(g,PGR,[0,.955,-.295],[0,0,-1],[0,-.05,.014],[.38,-.66,.65],0,.009);grab(g,PSU,[0,.82,-.57],[0,-.57,-.82],[0,-.06,.012],[.55,-.62,.56],1,.009);g.mz=-.165;g.my=.014;g.pos=[.1,-.126,-.37];g.ry=.13;g.rz=-.05;g.ads=[0,-.031,-.215];g.zoom=3.4;g.scope=1;}
   // pompalı
   {const g=GM.shot=new THREE.Group(),pm=g.pump=new THREE.Group();g.add(pm);
     prt([[cyg(.0115,.56),mx(0,.022,-.4,1.5708)],[cyg(.0105,.4),mx(0,-.004,-.34,1.5708)],[bxg(.036,.056,.2),mx(0,.008,-.03)],[bxg(.006,.006,.006),mx(0,.036,-.67)],tg(-.035,.03),[cyg(.013,.02),mx(0,-.004,-.545,1.5708)]],blackM,g);

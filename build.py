@@ -33,7 +33,7 @@ inp=rep(inp,"addEventListener('mouseup',()=>drag=false);","addEventListener('mou
 inp=rep(inp,"on('tS',fire);","on('tS',hit);")
 inp=rep(inp,"koş, eğil, fener, kullan","koş, eğil, fener, kullan, vur")
 tail=g(873,887)
-tail=rep(tail,"VER='2.3'","VER='9.1'")
+tail=rep(tail,"VER='2.3'","VER='9.3'")
 inp=rep(inp,"if(e.code==='Digit1'||e.code==='Numpad1')draw();","for(const n of[1,2,3,4])if(e.code==='Digit'+n||e.code==='Numpad'+n)draw(n);")
 inp=rep(inp,"on('tG',draw);","on('tG',cycle);")
 inp=rep(inp,"$('start').textContent='Baştan başla'","$('start').textContent='Yeni oyun'")

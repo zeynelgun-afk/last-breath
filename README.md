@@ -1,6 +1,6 @@
 # Last Breath
 
-Tarayıcıda çalışan, tek dosyalık 3D zombi kıyameti gizlilik / korku oyunu (three.js r128). Sürüm 9.1.
+Tarayıcıda çalışan, tek dosyalık 3D zombi kıyameti gizlilik / korku oyunu (three.js r128). Sürüm 9.3.
 
 Açık bir şehirde ve ormanda hayatta kalanları bul, benzin, akü ve otobüs anahtarını topla, zombilere görünmeden ilerle.
 
@@ -8,7 +8,7 @@ Açık bir şehirde ve ormanda hayatta kalanları bul, benzin, akü ve otobüs a
 
 `index.html` dosyasını bir tarayıcıda aç. Kurulum gerekmez; three.js internetten yüklendiği için bağlantı gerekir.
 
-Temel tuşlar: `WASD` yürü, fare ile bak, sol tık ateş / vur, sağ tık nişan al (tabancada dürbün), `C` eğil, `V` birinci / üçüncü şahıs, `E` etkileşim, `1` silahı çek. Tam liste oyunun giriş ekranında.
+Temel tuşlar: `WASD` yürü, fare ile bak, sol tık ateş / vur, sağ tık nişan al (tabancada dürbün görünümü), `C` eğil, `V` birinci / üçüncü şahıs, `E` etkileşim, `1` silahı çek. Tam liste oyunun giriş ekranında.
 
 ## Yapı
 

@@ -49,8 +49,7 @@ function sign(t,x,y,z,ry,w=1.8,bg='#1c1f1e',fg='#c9c7b8',glow=0){const tx=mk(512
 function table(m,x,z,sx,sz,h=.76){box(m,x,h,z,sx,.05,sz);for(const i of[-1,1])for(const j of[-1,1])box(m,x+i*(sx/2-.05),h/2,z+j*(sz/2-.05),.05,h,.05);solid(x,z,sx,sz,h);}
 function shelf(x,z,sx,sz,h=2,fill=.7){const a=sx>sz;box('dark',x,h/2,z,a?sx:.04,h,a?.04:sz);for(let y=.12;y<h;y+=.46){box('dark',x,y,z,sx,.03,sz);const n=(a?sx:sz)/.24|0;for(let i=0;i<n;i++)if(R()<fill){const u=(i-(n-1)/2)*.24,hh=rr(.1,.3),mm=['paper','red','white','glass','cloth'][R()*5|0];for(const s of[-1,1])a?box(mm,x+u,y+.015+hh/2,z+s*sz*.26,rr(.1,.2),hh,sz*.3):box(mm,x+s*sx*.26,y+.015+hh/2,z+u,sx*.3,hh,rr(.1,.2));}}box('dark',x,h,z,sx,.03,sz);solid(x,z,sx,sz,h);}
 function crate(x,z,s=.7,y=0,ry=0){box('plank',x,y+s/2,z,s,s,s,ry);if(!y)solid(x,z,s,s,s);}
-function car(x,z,v,m,t=0){const L=4.2,W=1.8,sx=v?W:L,sz=v?L:W,cx=v?0:-.25,cz=v?-.25:0;box(m,x,.62-t,z,sx,.62,sz);box(m,x+cx,1.18-t,z+cz,v?W-.2:2.2,.52,v?2.2:W-.2);box('glassD',x+cx,1.16-t,z+cz,v?W-.16:2.24,.36,v?2.24:W-.16);
-  for(const i of[-1,1])for(const j of[-1,1])cyl('coal',x+(v?i*(W/2-.05):j*1.3),.33-t,z+(v?j*1.3:i*(W/2-.05)),.33,.22,v?0:1.5708,v?1.5708:0);solid(x,z,sx,sz,1.4);}
+const WRK=[];function car(x,z,v,m,t=0){WRK.push([x,z,v,t]);solid(x,z,v?1.8:4.2,v?4.2:1.8,1.4);}
 function barrel(x,z,fire){cyl('dark',x,.45,z,.3,.9);solid(x,z,.6,.6,.9);if(fire)src(x,1.1,z,0xff7a2a,1.3,1);}
 function lampPost(x,z,dx,dz,on){cyl('dark',x,2.5,z,.07,5);box('dark',x+dx*.6,4.95,z+dz*.6,dx?1.3:.1,.08,dz?1.3:.1);box('dark',x+dx*1.2,4.88,z+dz*1.2,.36,.1,.36);solid(x,z,.2,.2,1);if(on)src(x+dx*1.2,4.72,z+dz*1.2,0xcfd6c8,1.6,on);}
 const TREES=[],th=(x,z,n)=>{const v=Math.sin(x*12.9898+z*78.233+n*37.7)*43758.5453;return v-Math.floor(v);};
